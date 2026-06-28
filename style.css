@@ -1,0 +1,803 @@
+@font-face {
+    font-family: avengers;
+    src: url(fonts/avengers/AvengeanceMightiestAvenger-837g.ttf);
+}
+
+@font-face {
+    font-family: horizon;
+    src: url(fonts/dash-horizon/Dashhorizon-eZ5wg.otf);
+}
+
+@font-face {
+    font-family: besport;
+    src: url(fonts/besport/Besport-KVOEX.otf);
+}
+
+@font-face {
+    font-family: dodger;
+    src: url(fonts/dodger/DodgerExpandedItalic-OGVZo.otf);
+}
+
+@font-face {
+    font-family: housegrind;
+    src: url(fonts/housegrinder/HousegrindPersonalUseOnly-8zDZ.ttf);
+}
+
+@font-face {
+    font-family: racing;
+    src: url(fonts/racing-mega/RacingMegaRace-pggKK.otf);
+}
+
+@font-face {
+    font-family: spiky;
+    src: url(fonts/spiky/Spiky016-axa75.otf);
+}
+
+a {
+    text-decoration: none;
+}
+
+* {
+    transition: background-color 1s, color 1s;
+}
+
+*::placeholder {
+    color: black;
+}
+
+                                /* ===== THEME VARIABLES ===== */
+:root {
+    --text-color: #111;
+    --card-bg: #1b2e3f;
+    --navbar-bg: #142331;
+    --accent: #ff6a00;
+    --background-color: #ebebeb;
+    --hero-head: #1b2e3f;
+    --slogan: #000000;
+    --card-inside: #ebebeb;
+    --card-inside2: #ffffff;
+    --card-inside3: #323435;
+    --price: #007bff;
+    --price2: #d97706;
+    --car-head: #000000;
+    --button-bg: #4d4f51;
+    --feedback-form: #b1b2b9;
+    --book-car: linear-gradient(135deg, #bababa, #4f4f4f);
+}
+
+                                /* ===== DARK MODE ===== */
+body.dark {
+    --text-color: #f1f1f1;
+    --card-bg: #071723;
+    --navbar-bg: #1c2329;
+    --background-color: #323435;
+    --hero-head: #ff6a00;
+    --slogan: #f0e9e6;
+    --card-inside: #878787;
+    --card-inside2: #878787;
+    --card-inside3: #ebebeb;
+    --price: #084b8e;
+    --price2: #ffcc00;
+    --car-head: #084b8e;
+    --button-bg: #ffffff;
+    --feedback-form: #878787;
+    --book-car: linear-gradient(135deg, #1b1b1b, #000000);
+}
+
+body {
+    background-color: var(--background-color);
+    transition: background-color 1s, color 1s;
+}
+
+                                /* ---ADMIN LOGIN PAGE---*/
+
+.admin-login-wrapper {
+    min-height: calc(100vh - 77px);
+    background: linear-gradient(135deg, #0f2027, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* LOGIN CARD */
+.admin-login-card {
+    background: rgba(30, 35, 40, 0.96);
+    padding: 35px 40px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    animation: adminFade 0.7s ease;
+}
+
+/* TITLE */
+.admin-login-title {
+    text-align: center;
+    color: #ff8c00;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+/* INPUTS */
+.admin-input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border: none;
+    background: #f5f5f5;
+    font-size: 15px;
+}
+
+/* LOGIN BUTTON */
+.admin-login-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    font-weight: 600;
+    background-color: #ff6a00;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.admin-login-btn:hover {
+    transform: translateY(-2px);
+    background-color: #ff3300;
+}
+
+/* ERROR */
+.login-error {
+    margin-top: 15px;
+    text-align: center;
+    color: #ff4d4d;
+    font-size: 14px;
+}
+
+                                /* ---Navbar ---*/
+.navbar {
+    background: var(--navbar-bg);
+    color: #ffffff;
+}
+
+.logo {
+    height: 50px;
+    width: 50px;
+    margin-left: 20px;
+}
+
+.nav-link:hover {
+    transition: 0.3s;
+    transform: translateY(-2px);
+    color: #FF6500;
+}
+
+.nav-link {
+    font-size: large;
+    font-weight: 500;
+}
+
+.nav-link:active {
+    transform: translateY(-5px);
+}
+
+                                /* --- Offer Bar --- */
+.offer-bar{
+    border-top: 1px solid black;
+    background: linear-gradient(90deg, #0f2027, #2c5364);
+    overflow: hidden;
+    padding: 15px 0;
+    width:100%;
+    /* border-bottom: 1px solid rgba(255,255,255,0.1); */
+}
+
+.offer-track{
+    display:flex;
+    width: max-content;
+    animation: scroll-offers 60s linear infinite;
+}
+
+.offer-track span {
+    color: #ffcc00;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+}
+
+.offer-item{
+    white-space:nowrap;
+    padding:2px 50px;
+    font-size:14px;
+    font-weight:600;
+    color: var(--text-color);
+}
+
+@keyframes scroll-offers{
+    from{
+        transform: translateX(0);
+    }
+    to{
+        transform: translateX(-50%);
+    }
+}
+
+                                /*--- Main banner ---*/
+.hero-main {
+    background-color: var(--background-color);
+    height: 100%;
+    width: auto;
+}
+
+#slogan {
+    color: var(--slogan);
+}
+
+#line {
+    text-decoration: underline;
+    text-decoration-color: #FF6500;
+}
+
+.hero {
+    margin-top: 60px;
+    height: 80%;
+    width: 100%;
+}
+
+.hero-head {
+    font-weight: 900;
+    font-family: racing;
+    color: var(--hero-head);
+}
+
+.hero-padding {
+    padding-left: 0px;
+    padding-top: 60px;
+}
+
+.hero-div {
+    height: 600px;
+}
+
+/* Padding */
+.line {
+    border: 5px dashed #FF6500;
+}
+
+.padding {
+    padding-top: 1px;
+    padding-bottom: 1px;
+    background-color: #272e36;
+}
+
+/* Heading */
+.card-heading-2 {
+    font-family: racing;
+    color: #f0e9e6;
+    text-align: center;
+    background: var(--card-bg);
+    padding: 10px 0;
+    margin: 0;
+    text-shadow: 4px 4px 1px #000000;
+}
+
+/* Logo */
+.logo-div {
+    width: 200px;
+    margin: 25px 55px 25px 55px;
+    /* padding: 10px; */
+    background: var(--card-inside);
+    border-radius: 30px;
+}
+
+.logo-main {
+    color: var(--text-color);
+    /* padding: 30px 0; */
+}
+
+.logo-table {
+    width: 100%;
+    border: none;
+}
+
+.logo-img {
+    height: 70px;
+    width: 100px;
+}
+
+#ford {
+    height: 80px;
+    padding-bottom: 10px;
+}
+
+.logo-hover:hover {
+    transform: scale(1.2);
+    transition: 0.3s;
+}
+
+/* feature car */
+.feature-car {
+    box-shadow: 5px 4px 10px 0px rgba(0, 0, 0, 0.671);
+    background-color: var(--card-inside);
+    text-align: center;
+    border: none;
+    /* color: #ffffff; */
+}
+
+.feature-title {
+    color: #000000;
+}
+
+/* display */
+.feature-card {
+    background-color: var(--background-color);
+    padding: 20px;
+}
+
+/* membership */
+.plan {
+    border: 3px solid #191f25;
+    color: #000000;
+    background-color: var(--card-inside);
+}
+
+.membership-card {
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.membership-card:hover {
+    transform: translateY(-20px);
+    box-shadow: 10px 18px 22px #191f25;
+}
+
+.standard {
+    transform: translateY(-10px);
+    box-shadow: 15px 18px 12px #1b1b1b;
+    border-color: #000000;
+}
+
+.membership-header {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.membership-price {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--price);
+    margin: 20px 0;
+}
+
+.membership-list {
+    padding-left: 20px;
+}
+
+.membership-list li {
+    margin: 10px 0;
+    text-align: left;
+}
+
+                                /* ---footer ---*/
+.footer {
+    background-color: var(--card-bg);
+    color: #ffffff;
+    padding: 40px 0;
+}
+
+.footer h5 {
+    font-size: x-large;
+    margin-bottom: 20px;
+    color: #b1b2b9;
+}
+
+.footer a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.footer a:hover {
+    color: #FF6500;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+    font-size: 0.9rem;
+}
+
+.footer-logo {
+    height: 250px;
+    width: 250px;
+}
+
+                                /* ---available-cars--- */
+.avail-heading {
+    color: #f0e9e6;
+}
+
+.card{
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+    opacity: 0.95;
+}
+
+.card:hover .card-title {
+    color: #FF6500;
+}
+
+.card-title {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: 500;
+    color: #000000;
+}
+
+.exclusive {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    margin: 10px;
+}
+
+.car-price{
+    color:var(--price2);
+}
+
+.A-card {
+    background-color: var(--card-inside);
+    color: #000000;
+    box-shadow: 5px 4px 10px 0px rgba(0, 0, 0, 0.671);
+}
+
+                                /*--- MG-Hector(All cars)--- */
+
+/* mg-main */
+.hector-info {
+    border: 1px solid #191f25;
+    margin-top: 25px;
+    border-radius: 10px;
+    color: #000000;
+    background-color: var(--card-inside);
+}
+
+.hector-secondinfo {
+    background-color: var(--card-inside);
+}
+
+.mg-main {
+    background-color: var(--background-color);
+}
+
+.mg-title {
+    font-family: besport;
+    color: #000000;
+}
+
+.crash {
+    height: 40px;
+    width: 40px;
+}
+
+.know-car {
+    font-family: dodger;
+    color: #f0e9e6;
+    text-align: center;
+    background-color: #13212d;
+    padding: 10px 0;
+    margin: 0;
+    text-shadow: 4px 4px 1px #000000;
+}
+
+.know-1 {
+    border: 2px solid #191f25;
+    border-radius: 10px;
+}
+
+.modal-li {
+    color: black;
+    text-align: left;
+}
+
+.modal-content {
+    background-color: #b1b2b9;
+}
+
+.modal-link {
+    color: #000000;
+}
+
+                                /* --- book car --- */
+.booking-card {
+    background: #5b5b5b;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    width: 45%;
+    margin-top: 30px;
+}
+
+.booking-title {
+    background: linear-gradient(135deg, #142331, #1c2329);
+    color: #ffffff;
+    padding: 14px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 14px 14px 0 0;
+}
+
+.price-badge {
+    display: inline-block;
+    background: #11072e;
+    color: #fff;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin: 10px auto;
+}
+
+.confirm-btn {
+    background-color: #142331;
+    border: none;
+    color: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.confirm-btn:hover {
+    background-color: #1c2329;
+    color: #d86411;
+}
+
+                                /*--- banner ---*/
+
+.overlay {
+    background-color: rgba(145, 165, 184, 0.4);
+    height: 100vh;
+    width: 100%;
+    position: absolute;
+    padding-top: 30px;
+    left: 0;
+}
+
+.contact-form-container {
+    position: relative;
+    z-index: 1;
+    background-color: #13212d;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    color: #ffffff;
+}
+
+.form-label {
+    color: #ffffff;
+}
+
+.form-control {
+    background-color: var(--card-inside2);
+    color: var(--accent);
+    border: 1px solid var(--background-color);
+}
+
+.form:active {
+    background-color: var(--background-color);
+}
+
+/* .btn-primary {
+    background-color: #f0e9e6;
+    color: #191f25;
+    border: none;
+} */
+
+.final-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6a00, #ff8c1a);
+    transition: 0.3s;
+}
+
+.final-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 106, 0, 0.4);
+}
+
+/* .final-btn:hover {
+    background-color: var(--button-bg);
+    color: var(--background-color);
+} */
+
+                                /* ---about-us--- */
+.underline {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+}
+
+.logo-div2 {
+    width: 200px;
+    margin: 15px 15px 15px 15px;
+    background: var(--card-inside2);
+    border-radius: 30px;
+}
+
+.about-p {
+    color: var(--text-color);
+}
+
+.about-h1 {
+    text-align: center;
+    color: #000000;
+    background-color: #191f25;
+}
+
+.about-main {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.about-service {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.service-title-1 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 900;
+    color: var(--text-color);
+}
+
+.pickup-drop {
+    border: 1px solid black;
+    border-radius: 30px;
+    box-shadow: 10px 10px 20px rgb(0, 0, 0);
+    height: 350px;
+    width: 400px;
+}
+
+.service-heading {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 900;
+    color: var(--text-color);
+}
+
+.about-span {
+    color: #FF6500;
+    font-size: x-large;
+}
+
+                                /* --- FEEDBACK --- */
+
+.c24x7-feedback-section {
+    padding: 70px 20px;
+    background: var(--background-color);
+}
+
+.c24x7-feedback-card {
+    max-width: 720px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--background-color), rgba(0, 0, 0, 0.15));
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.c24x7-feedback-card h2 {
+    color: var(--accent);
+    margin-bottom: 5px;
+}
+
+.c24x7-feedback-card p {
+    color: var(--text-color);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    color: var(--text-color);
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    outline: none;
+}
+
+body.dark .form-group input,
+body.dark .form-group select,
+body.dark .form-group textarea {
+    background: #9e9e9e;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.25);
+}
+
+/* Rating */
+.rating-box-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.rating-box-group input {
+    display: none;
+}
+
+.rating-box-group label {
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: var(--card-inside);
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.rating-box-group label:hover {
+    background: rgba(255, 106, 0, 0.2);
+}
+
+.rating-box-group input:checked+label {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* Checkbox */
+.form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0;
+    color: var(--text-color);
+}
+
+/* Button */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6a00, #ff8c1a);
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 106, 0, 0.4);
+}
